@@ -1,0 +1,152 @@
+/* Reset CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos globais */
+body {
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden; /* Remove a barra de rolagem */
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    font-size: 0.9em; /* Reduz o tamanho da fonte global */
+}
+
+/* Container principal */
+.container {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+/* Seções esquerda e direita */
+.left {
+    flex: 0 0 35%; /* Ajusta para ocupar 35% da largura da tela */
+    display: flex;
+    flex-direction: column;
+    padding: 5px; /* Reduz o padding */
+}
+
+/* Feed da câmera */
+.camera-feed {
+    flex: 0 0 50%; /* Altura reduzida do feed da câmera */
+    border: 1px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    overflow: hidden; /* Garante que a imagem não empurre os formulários */
+}
+
+.camera-feed img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Garante que a imagem se ajuste ao container */
+}
+
+/* Configurações da câmera e formulário */
+.camera-settings, .form {
+    flex: 0 0 auto; /* Altura ajustada automaticamente */
+    display: flex;
+    flex-direction: column;
+    padding: 5px; /* Reduz o padding */
+    border: 1px solid white;
+    border-radius: 10px; /* Bordas arredondadas */
+    margin: 5px; /* Reduz a margem */
+    width: 100%;
+}
+
+/* Organiza o conteúdo dentro de .form-group */
+.form-group {
+    display: flex; /* Mantém os itens em linha */
+    align-items: center; /* Alinha verticalmente */
+    margin-bottom: 5px; /* Espaçamento inferior */
+    width: 100%; /* Ocupa 100% da largura do container */
+}
+
+/* Largura dos campos */
+.camera-settings input[type="range"], .form input[type="number"] {
+    width: 30%; /* Ajusta a largura para 30% do container */
+    padding: 3px; /* Reduz o padding */
+    border-radius: 5px; /* Bordas arredondadas */
+    font-size: 0.8em; /* Reduz o tamanho da fonte */
+}
+
+/* Botões do formulário */
+.form-buttons {
+    display: flex;
+    justify-content: flex-end; /* Alinha os botões à direita */
+    margin-top: 10px; /* Espaçamento acima dos botões */
+}
+
+button {
+    padding: 5px; /* Reduz o padding */
+    width: 100px; /* Ajusta a largura dos botões */
+    background-color: white;
+    color: black;
+    border: none;
+    cursor: pointer;
+    margin-left: 10px; /* Espaço entre os botões */
+    border-radius: 5px; /* Bordas arredondadas */
+    font-size: 0.8em; /* Reduz o tamanho da fonte */
+}
+
+/* Seção direita (exibição de imagem) */
+.right {
+    flex: 0 0 65%; /* Ajusta para ocupar 65% da largura da tela */
+    display: flex;
+    flex-direction: column; /* Organiza o conteúdo verticalmente */
+    height: 100%; /* Ocupa a altura total do lado direito */
+    padding: 5px; /* Reduz o padding */
+    box-sizing: border-box; /* Inclui padding e border nas dimensões totais */
+}
+
+/* Container da exibição da imagem */
+#image-display {
+    flex: 0 0 60%; /* Ocupa 60% da altura do lado direito */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Remove rolagem interna para preencher o espaço disponível */
+}
+
+#image-display img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Garante que a imagem se ajuste ao container */
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza a logo */
+    margin-top: 10px; /* Espaço acima da logo */
+}
+
+.logo img {
+    width: 40px; /* Reduz a largura */
+    height: auto;
+}
+
+.logo p {
+    margin: 3px 0 0; /* Reduz a margem */
+    text-align: center;
+    font-size: 0.8em; /* Reduz o tamanho da fonte */
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 767px) {
+    .camera-feed, .camera-settings, .form {
+        height: auto;
+    }
+
+    .camera-settings .form-group, .form .form-group {
+        flex-direction: column; /* Empilha verticalmente em telas menores */
+    }
+}
